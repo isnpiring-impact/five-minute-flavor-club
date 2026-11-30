@@ -60,10 +60,17 @@
   <footer><strong>Five-Minute Flavor Club</strong><span>Original recipes · Built by QuickGist</span></footer>
   <script>
     // Aggregate analytics only. No cookies or personal identifiers.
-    const analyticsBase = 'https://api.counterapi.dev/v1/five-minute-flavor-club';
-    fetch(`${analyticsBase}/page-view/up`, { mode: 'cors' }).catch(() => {});
+    const analyticsEndpoint = 'https://ouolphjkhgujyireqgcw.supabase.co/functions/v1/recipe-site-track';
+    const track = (event) => fetch(analyticsEndpoint, {
+      method: 'POST',
+      mode: 'cors',
+      keepalive: true,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ event }),
+    }).catch(() => {});
+    track('page_view');
     document.getElementById('checkout')?.addEventListener('click', () => {
-      fetch(`${analyticsBase}/checkout-click/up`, { mode: 'cors', keepalive: true }).catch(() => {});
+      track('checkout_click');
     });
   </script>
 </body></html>
