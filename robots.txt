@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://isnpiring-impact.github.io/five-minute-flavor-club/sitemap.xml
